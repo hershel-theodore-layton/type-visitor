@@ -6,6 +6,8 @@ interface MyGenericInterface<T> {}
 enum MyEnum: int {}
 enum class MyClassEnum: int {}
 final class MyClass {
+  /* HH_FIXME[2049] */
+  <<__ShapeKey>>
   const int ONE = 1;
   const int NEGATIVE_ONE = -1;
 }
