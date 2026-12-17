@@ -200,17 +200,19 @@ final class TypenameVisitor implements TypeDeclVisitor<string, string> {
       return $alternative;
     }
 
-    $arguments = $alias['typevar_types'] ?? dict[];
     $typevars = (new ReflectionTypeAlias($name))->getTypeStructure()['typevars']
       ?? '';
-    if (C\is_empty($arguments)) {
-      if ($typevars !== '') {
-        throw new UnexpectedValueException(Str\format(
-          'Cannot render generic alias %s: HHVM did not retain its type arguments.',
-          $name,
-        ));
-      }
+    // HHVM can retain arguments from an underlying generic alias.
+    if ($typevars === '') {
       return '\\'.$name;
+    }
+
+    $arguments = $alias['typevar_types'] ?? dict[];
+    if (C\is_empty($arguments)) {
+      throw new UnexpectedValueException(Str\format(
+        'Cannot render generic alias %s: HHVM did not retain its type arguments.',
+        $name,
+      ));
     }
 
     $typevars = $typevars as string;

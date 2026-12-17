@@ -39,6 +39,7 @@ function typename_visitor_test(TestChain\Chain $chain)[]: TestChain\Chain {
         ->toEqual($prefix.'Unused<string>');
       expect(visit_shapes<Nested<string>>())
         ->toEqual($prefix.'Nested<string>');
+      expect(visit_shapes<IntBox>())->toEqual($prefix.'IntBox');
       expect(visit_shapes<GenericAlias<GenericNewtype<int>>>())
         ->toEqual($prefix.'GenericAlias<'.$prefix.'GenericNewtype<int>>');
       expect(visit_shapes<?GenericAlias<int>>())
